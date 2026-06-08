@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Timetable ICS Generator</title>
+    <style>
+        section {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+
+        }
+
+        input {
+            width: 120px;
+            padding: 5px;
+        }
+
+        input[type="date"] {
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"] {
+            text-align: center;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        th:first-child {
+            text-align: left;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Timetable ICS Generator</h1>
+
+    <form>
+        <section>
+            <h2>Term dates</h2>
+            <label for="startDate">Start Date:</label>
+            <input type="date" id="startDate" name="startDate">
+
+            <label for="endDate">End Date:</label>
+            <input type="date" id="endDate" name="endDate">
+        </section>
+
+        <section>
+            <h2>Timetable</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Period 1<br>(08:40-09:30)</th>
+                        <th>Period 2<br>(09:30-10:20)</th>
+                        <th>Period 3<br>(10:35-11:25)</th>
+                        <th>Period 4<br>(11:25-12:15)</th>
+                        <th>Period 5 (Sn)<br>(12:15-13:00)</th>
+                        <th>Period 5 (Jr)<br>(13:00-13:40)</th>
+                        <th>Period 6<br>(13:40-14:30)</th>
+                        <th>Period 7<br>(14:30-15:20)</th>
+                    </tr>
+                </thead>
+                <tbody id="timetableBody">
+                    <tr>
+                        <th>Monday</th>
+                        <td><input type="text" name="monP1"></td>
+                        <td><input type="text" name="monP2"></td>
+                        <td><input type="text" name="monP3"></td>
+                        <td><input type="text" name="monP4"></td>
+                        <td><input type="text" name="monP5s"></td>
+                        <td><input type="text" name="monP5j"></td>
+                        <td><input type="text" name="monP6"></td>
+                        <td><input type="text" name="monP7"></td>
+                    </tr>
+                    <tr>
+                        <th>Tuesday</th>
+                        <td><input type="text" name="tueP1"></td>
+                        <td><input type="text" name="tueP2"></td>
+                        <td><input type="text" name="tueP3"></td>
+                        <td><input type="text" name="tueP4"></td>
+                        <td><input type="text" name="tueP5s"></td>
+                        <td><input type="text" name="tueP5j"></td>
+                        <td><input type="text" name="tueP6"></td>
+                        <td><input type="text" name="tueP7"></td>
+                    </tr>
+                    <tr>
+                        <th>Wednesday</th>
+                        <td><input type="text" name="wedP1"></td>
+                        <td><input type="text" name="wedP2"></td>
+                        <td><input type="text" name="wedP3"></td>
+                        <td><input type="text" name="wedP4"></td>
+                        <td><input type="text" name="wedP5s"></td>
+                        <td><input type="text" name="wedP5j"></td>
+                        <td><input type="text" name="wedP6"></td>
+                        <td><input type="text" name="wedP7"></td>
+                    </tr>
+                    <tr>
+                        <th>Thursday</th>
+                        <td><input type="text" name="thuP1"></td>
+                        <td><input type="text" name="thuP2"></td>
+                        <td><input type="text" name="thuP3"></td>
+                        <td><input type="text" name="thuP4"></td>
+                        <td><input type="text" name="thuP5s"></td>
+                        <td><input type="text" name="thuP5j"></td>
+                        <td><input type="text" name="thuP6"></td>
+                        <td><input type="text" name="thuP7"></td>
+                    </tr>
+                    <tr>
+                        <th>Friday</th>
+                        <td><input type="text" name="friP1"></td>
+                        <td><input type="text" name="friP2"></td>
+                        <td><input type="text" name="friP3"></td>
+                        <td><input type="text" name="friP4"></td>
+                        <td><input type="text" name="friP5s"></td>
+                        <td><input type="text" name="friP5j"></td>
+                        <td><input type="text" name="friP6"></td>
+                        <td><input type="text" name="friP7"></td>
+                    </tr>
+
+
+                </tbody>
+            </table>
+        </section>
+
+        <button type="submit">Generate ICS File</button>
+    </form>
+</body>
+
+</html>
