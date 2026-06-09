@@ -6,7 +6,7 @@
     <title>Timetable ICS Generator</title>
     <style>
         section {
-            margin-bottom: 20px;
+            margin-bottom: 30px;
         }
 
         label {
@@ -15,16 +15,17 @@
         }
 
         input {
-            width: 120px;
             padding: 5px;
         }
 
         input[type="date"] {
+            width: 120px;
             margin-top: 10px;
             margin-bottom: 10px;
         }
 
         input[type="text"] {
+            width: 80px;
             text-align: center;
         }
 
@@ -48,6 +49,21 @@
             text-align: left;
             background-color: #f9f9f9;
         }
+
+        #termsContainer {
+            display: flex;
+            gap: 20px;
+        }
+
+        #holidaysContainer {
+            display: flex;
+            gap: 10px;
+        }
+
+        #inserviceDaysContainer {
+            display: flex;
+            gap: 10px;
+        }
     </style>
 </head>
 
@@ -57,11 +73,47 @@
     <form>
         <section>
             <h2>Term dates</h2>
-            <label for="startDate">Start Date:</label>
-            <input type="date" id="startDate" name="startDate">
+            <div id="termsContainer">
+                <div class="term">
+                    <label for="term_1_startDate">Start Date:</label>
+                    <input type="date" id="term_1_startDate" name="term_1_startDate">
 
-            <label for="endDate">End Date:</label>
-            <input type="date" id="endDate" name="endDate">
+                    <label for="term_1_endDate">End Date:</label>
+                    <input type="date" id="term_1_endDate" name="term_1_endDate">
+                </div>
+            </div>
+            <button type="button" id="addTermBtn">+ Add Term</button>
+        </section>
+
+        <section>
+            <h2>Holidays</h2>
+            <div id="holidaysContainer">
+                <div class="holiday">
+                    <input type="date" id="holiday_1" name="holiday_1">
+                </div>
+            </div>
+            <button type="button" id="addHolidayBtn">+ Add Holiday</button>
+        </section>
+
+        <section>
+            <h2>In-Service Days</h2>
+            <div id="inserviceDaysContainer">
+                <div class="inserviceDay">
+                    <input type="date" id="inservice_1" name="inservice_1">
+                </div>
+                <div class="inserviceDay">
+                    <input type="date" id="inservice_2" name="inservice_2">
+                </div>
+                <div class="inserviceDay">
+                    <input type="date" id="inservice_3" name="inservice_3">
+                </div>
+                <div class="inserviceDay">
+                    <input type="date" id="inservice_4" name="inservice_4">
+                </div>
+                <div class="inserviceDay">
+                    <input type="date" id="inservice_5" name="inservice_5">
+                </div>
+            </div>
         </section>
 
         <section>
@@ -144,6 +196,41 @@
 
         <button type="submit">Generate ICS File</button>
     </form>
+
+    <script>
+        let termCount = 1;
+        let holidayCount = 1;
+
+        document.getElementById('addTermBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            termCount++;
+            
+            const termDiv = document.createElement('div');
+            termDiv.className = 'term';
+            termDiv.innerHTML = `
+                <label for="term_${termCount}_startDate">Start Date:</label>
+                <input type="date" id="term_${termCount}_startDate" name="term_${termCount}_startDate">
+
+                <label for="term_${termCount}_endDate">End Date:</label>
+                <input type="date" id="term_${termCount}_endDate" name="term_${termCount}_endDate">
+            `;
+            
+            document.getElementById('termsContainer').appendChild(termDiv);
+        });
+
+        document.getElementById('addHolidayBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            holidayCount++;
+            
+            const holidayDiv = document.createElement('div');
+            holidayDiv.className = 'holiday';
+            holidayDiv.innerHTML = `
+                <input type="date" id="holiday_${holidayCount}" name="holiday_${holidayCount}">
+            `;
+            
+            document.getElementById('holidaysContainer').appendChild(holidayDiv);
+        });
+    </script>
 </body>
 
 </html>
